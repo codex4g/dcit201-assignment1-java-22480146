@@ -4,23 +4,23 @@ Student ID: 22480146
 
 GitHub Repository: https://github.com/codex4g/dcit201-assignment1-java-22480146.git
 
-# **Question 1 – Encapsulation**
+# Question 1 – Encapsulation
 
-## **How to Compile and Run**
+## How to Compile and Run
 
 Open the terminal and navigate to the q1-encapsulation folder.
 
-### **Compile the program:**
+### Compile the program:
 
 javac *.java
 
-### **Run the program:**
+### Run the program:
 
 java WalletTest
 
-### **Program Output**
+### Program Output
 
-===== MOBILE MONEY WALLET TEST =====
+----- MOBILE MONEY WALLET TEST -----
 
 VALID DEPOSIT
    Deposit GHS 8000: true
@@ -59,7 +59,7 @@ Wallet 2 transactions: 1
 
 ===== TEST COMPLETED =====
 
-### **Answers to the README Questions**
+## Answers to the README Questions
 
 1. Why does the class have no setBalance() method?
 
@@ -77,3 +77,59 @@ AI Tool Declaration
 
 I used ChatGPT to help me understand some new Java concepts like to, subString, ("//d{4}"), and many more , develop my understanding of the assignment and identify errors while working on the program.
 
+# Question 2 – Inheritance
+
+## How to Compile and Run
+
+Open the terminal and navigate to the `q2-inheritance` folder.
+
+### Compile the program:
+
+javac *.java
+
+### Run the program:
+
+java VehicleTest
+
+## Program Output
+
+----- TRANSPORT FARE TEST -----
+
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina to Circle
+Fare for 20 km: GHS 21.00
+
+Reg: GR-5678-25 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 48.00
+
+Reg: GR-9012-26 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 60.00
+
+Reg: GR-3456-27 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: Yes
+Fare for 20 km: GHS 120.00
+
+===== TEST COMPLETED =====
+
+## Answers to the README Questions
+
+**Class Hierarchy**
+
+                 Vehicle
+                /   |    \
+          Trotro  Taxi  IntercityBus
+                              |
+                            VipBus
+
+**Why can't getRegistrationNumber() be overridden in Taxi?**
+
+The getRegistrationNumber() method in the Vehicle class is declared as final. In Java, a final method cannot be overridden by a subclass. This helps prevent subclasses from changing the behaviour of that method.
+
+**3. Compiler Error**
+
+When I tried to override getRegistrationNumber() in the Taxi class, Java produced this error:
+
+getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+public String getRegistrationNumber() {
+^
+overridden method is final
+
+This error occurred because the method was declared as final in the parent class, Vehicle.
