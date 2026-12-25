@@ -18,7 +18,7 @@ javac *.java
 
 java WalletTest
 
-### Program Output
+## Program Output
 
 ----- MOBILE MONEY WALLET TEST -----
 
@@ -61,21 +61,18 @@ Wallet 2 transactions: 1
 
 ## Answers to the README Questions
 
-1. Why does the class have no setBalance() method?
+**Why does the class have no setBalance() method?**
 
 The class has no setBalance() method because we don't want other classes changing the wallet balance directly. Instead, the balance should only change through methods such as deposit(), withdraw() and transfer().
 
-2. Why does the class have no getPin() method?
+**Why does the class have no getPin() method?**
 
 The class has no getPin() method because the PIN is private and confidential. Allowing other classes to access it could expose the owner's security information.
 
-3. What could go wrong if balance were public?
+**What could go wrong if balance were public?**
 
 If balance were public, any other class could change it directly without following the wallet's rules. Someone could increase or decrease the balance without making a proper transaction. This would make the wallet insecure and unreliable.
 
-AI Tool Declaration
-
-I used ChatGPT to help me understand some new Java concepts like to, subString, ("//d{4}"), and many more , develop my understanding of the assignment and identify errors while working on the program.
 
 # Question 2 – Inheritance
 
@@ -113,7 +110,7 @@ Fare for 20 km: GHS 120.00
 
 **Class Hierarchy**
 
-                 Vehicle
+                  Vehicle
                 /   |    \
           Trotro  Taxi  IntercityBus
                               |
@@ -123,7 +120,7 @@ Fare for 20 km: GHS 120.00
 
 The getRegistrationNumber() method in the Vehicle class is declared as final. In Java, a final method cannot be overridden by a subclass. This helps prevent subclasses from changing the behaviour of that method.
 
-**3. Compiler Error**
+**Compiler Error**
 
 When I tried to override getRegistrationNumber() in the Taxi class, Java produced this error:
 
@@ -133,3 +130,65 @@ public String getRegistrationNumber() {
 overridden method is final
 
 This error occurred because the method was declared as final in the parent class, Vehicle.
+
+# Question 3 – Polymorphism
+
+## How to Compile and Run
+
+### Compile the program:
+
+javac *.java
+
+### Run the program:
+
+java PayrollTest
+
+## Program Output
+
+----- STAFF PAYROLL SYSTEM -----
+
+Staff ID: ST001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 5000.00
+
+Staff ID: ST002 | Name: Kojo Asare | Role: Hourly | Pay: GHS 4750.00
+
+Staff ID: ST003 | Name: Akosua Boateng | Role: Commission | Pay: GHS 4000.00
+
+Staff ID: ST004 | Name: Yaw Osei | Role: Intern | Pay: GHS 1200.00
+
+----- PAYROLL SUMMARY -----
+
+Total Payroll: GHS 14950.00
+
+10% Bonus for Akosua Boateng: GHS 400.00
+
+15% Bonus for Akosua Boateng: GHS 600.00
+
+----- EMPLOYEE DESCRIPTIONS -----
+
+Ama Mensah receives a fixed monthly salary.
+
+Kojo Asare works 180.0 hours.
+
+Akosua Boateng has sales of GHS 20000.00.
+
+Yaw Osei receives a fixed stipend of GHS 1200.00.
+
+===== TEST COMPLETED =====
+
+## Answers to the README Questions
+
+**What is the difference between compile-time polymorphism and runtime polymorphism?**
+
+Compile-time polymorphism occurs when methods have the same name but different parameters. Java determines which method to use during compilation. An example in this program is the overloaded calculateBonus() methods.
+
+Runtime polymorphism occurs when a subclass overrides a method inherited from its parent class. Java determines which version to execute at runtime based on the actual object. An example is the different calculatePay() methods in Employee, HourlyEmployee and CommissionEmployee.
+
+**Why does the correct role get printed even though the array is declared as Employee[]?**
+
+The array can store different employee objects because HourlyEmployee, CommissionEmployee and Intern inherit from Employee. Although the array is declared as Employee[], each object retains its actual class type. Java uses runtime polymorphism to call the correct overridden getRole() and calculatePay() methods for each object.
+
+
+
+## AI Tool Declaration
+
+I used ChatGPT to help me understand some new Java concepts like to, subString, ("//d{4}"), String formatting and many more , develop my understanding of the assignment and identify errors while working on the program.
