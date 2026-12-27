@@ -61,15 +61,15 @@ Wallet 2 transactions: 1
 
 ## Answers to the README Questions
 
-**Why does the class have no setBalance() method?**
+### **Why does the class have no setBalance() method?**
 
 The class has no setBalance() method because we don't want other classes changing the wallet balance directly. Instead, the balance should only change through methods such as deposit(), withdraw() and transfer().
 
-**Why does the class have no getPin() method?**
+### **Why does the class have no getPin() method?**
 
 The class has no getPin() method because the PIN is private and confidential. Allowing other classes to access it could expose the owner's security information.
 
-**What could go wrong if balance were public?**
+### **What could go wrong if balance were public?**
 
 If balance were public, any other class could change it directly without following the wallet's rules. Someone could increase or decrease the balance without making a proper transaction. This would make the wallet insecure and unreliable.
 
@@ -108,7 +108,7 @@ Fare for 20 km: GHS 120.00
 
 ## Answers to the README Questions
 
-**Class Hierarchy**
+### **Class Hierarchy**
 
                   Vehicle
                 /   |    \
@@ -116,11 +116,11 @@ Fare for 20 km: GHS 120.00
                               |
                             VipBus
 
-**Why can't getRegistrationNumber() be overridden in Taxi?**
+### **Why can't getRegistrationNumber() be overridden in Taxi?**
 
 The getRegistrationNumber() method in the Vehicle class is declared as final. In Java, a final method cannot be overridden by a subclass. This helps prevent subclasses from changing the behaviour of that method.
 
-**Compiler Error**
+### **Compiler Error**
 
 When I tried to override getRegistrationNumber() in the Taxi class, Java produced this error:
 
@@ -177,18 +177,74 @@ Yaw Osei receives a fixed stipend of GHS 1200.00.
 
 ## Answers to the README Questions
 
-**What is the difference between compile-time polymorphism and runtime polymorphism?**
+### **What is the difference between compile-time polymorphism and runtime polymorphism?**
 
 Compile-time polymorphism occurs when methods have the same name but different parameters. Java determines which method to use during compilation. An example in this program is the overloaded calculateBonus() methods.
 
 Runtime polymorphism occurs when a subclass overrides a method inherited from its parent class. Java determines which version to execute at runtime based on the actual object. An example is the different calculatePay() methods in Employee, HourlyEmployee and CommissionEmployee.
 
-**Why does the correct role get printed even though the array is declared as Employee[]?**
+### **Why does the correct role get printed even though the array is declared as Employee[]?**
 
 The array can store different employee objects because HourlyEmployee, CommissionEmployee and Intern inherit from Employee. Although the array is declared as Employee[], each object retains its actual class type. Java uses runtime polymorphism to call the correct overridden getRole() and calculatePay() methods for each object.
 
+# Question 4 – Abstraction
 
+## How to Compile and Run
+
+### Compile the program:
+
+javac *.java
+
+### Run the test program:
+
+java NotificationTest
+
+## Program Output
+
+----- SENDING NOTIFICATIONS -----
+
+SENT via SMS to 0241234567 | Message: Your account has been cred... | Cost: GHS 0.05
+
+SENT via Email to student@example.com | Message: Your examination results ar... | Cost: GHS 0.00
+
+SENT via Push to tok_12345678 | Message: You have received a new not... | Cost: GHS 0.00
+
+FAILED: Invalid recipient for SMS notification.
+
+SENT via SMS to 0551234567 | Message: This is a very long SMS mess... | Cost: GHS 0.10
+
+Total Notification Cost: GHS 0.15
+
+----- SCHEDULING NOTIFICATIONS -----
+
+SMS to 0241234567 scheduled for 2026-12-27 10:00 AM
+
+Email to student@example.com scheduled for 2026-12-27 10:00 AM
+
+SMS to 0551234567 scheduled for 2026-12-27 10:00 AM
+
+===== TEST COMPLETED =====
+
+## Answers to the README Questions
+
+### **What happens when you try to create an object of the abstract Notification class?**
+
+When I try to create an object directly using the Notification class, Java produces a compilation error because Notification is an abstract class. Abstract classes cannot be instantiated directly.
+
+For example:
+
+Notification n = new Notification("0241234567", "Hello");
+
+The compiler reports that Notification is abstract and cannot be instantiated.
+
+### **2. What is the difference between an abstract class and an interface?**
+
+An abstract class can contain instance variables, constructors, concrete methods and abstract methods. It is used as a common parent for related classes.
+
+An interface defines a set of methods that implementing classes must provide. A class can implement multiple interfaces.
+
+In this assignment, Notification is an abstract class because SMS, email and push notifications share common properties and behaviour. Schedulable is an interface because it defines the scheduling ability that SMS and email notifications have, but push notifications do not.
 
 ## AI Tool Declaration
 
-I used ChatGPT to help me understand some new Java concepts like to, subString, ("//d{4}"), String formatting and many more , develop my understanding of the assignment and identify errors while working on the program.
+I used ChatGPT to help me to no know and understand some new Java concepts like to, subString, ("//d{4}"), String formatting, instanceOf and many more , develop my understanding of the assignment and identify errors while working on the program.
